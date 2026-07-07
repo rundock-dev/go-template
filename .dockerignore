@@ -1,0 +1,36 @@
+# Keep the build context small and the image reproducible: exclude anything not
+# needed to compile the binary. Go sources, go.mod and go.sum are deliberately
+# NOT listed, so they are sent to the build.
+
+# VCS & CI
+.git
+.gitignore
+.github
+
+# Editor / tooling config
+.vscode
+.idea
+.editorconfig
+
+# Build output & local state
+bin
+out
+dist
+.env
+.env.*
+
+# Test & coverage artefacts
+coverage.out
+coverage.html
+*.test
+
+# Docs & project meta (not needed inside the image)
+*.md
+docs
+
+# Container & orchestration files (not needed to build the binary)
+Dockerfile
+.dockerignore
+docker-compose.yml
+Makefile
+Taskfile.yml

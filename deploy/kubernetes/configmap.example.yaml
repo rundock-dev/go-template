@@ -1,0 +1,40 @@
+# Non-secret configuration for the go-template API.
+#
+# Copy to configmap.yaml, adjust values, and apply. Secret values (DB_DSN,
+# REDIS_PASSWORD) do NOT belong here — they live in the Secret (secret.example.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-template-config
+  labels:
+    app.kubernetes.io/name: go-template
+data:
+  # --- Application ---
+  APP_ENV: "production"
+
+  # --- HTTP server ---
+  HTTP_HOST: "0.0.0.0"
+  HTTP_PORT: "8080"
+  HTTP_READ_TIMEOUT: "15s"
+  HTTP_WRITE_TIMEOUT: "15s"
+  HTTP_IDLE_TIMEOUT: "60s"
+  HTTP_SHUTDOWN_TIMEOUT: "20s"
+  # Restrict to your real front-end origins; avoid * in production.
+  HTTP_CORS_ALLOWED_ORIGINS: "https://app.example.com"
+
+  # --- Logging ---
+  LOG_LEVEL: "info"
+  LOG_FORMAT: "json"
+
+  # --- Metrics (Prometheus) ---
+  METRICS_ENABLED: "true"
+  METRICS_PATH: "/metrics"
+
+  # --- Non-secret database/redis tuning ---
+  # The DSN and password are secret and live in the Secret; these knobs are not.
+  DB_MAX_CONNS: "20"
+  DB_MIN_CONNS: "5"
+  DB_MAX_CONN_LIFETIME: "1h"
+  DB_CONNECT_TIMEOUT: "5s"
+  REDIS_ADDR: "redis.internal:6379"
+  REDIS_DB: "0"

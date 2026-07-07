@@ -1,0 +1,22 @@
+# ClusterIP Service for the go-template API.
+#
+# Exposes port 80 inside the cluster and forwards to the container's HTTP port
+# (8080). Front it with an Ingress or gateway to receive external traffic.
+apiVersion: v1
+kind: Service
+metadata:
+  name: go-template-api
+  labels:
+    app.kubernetes.io/name: go-template
+    app.kubernetes.io/component: api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: go-template
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 80
+      # Matches the named container port in deployment.yaml.
+      targetPort: http
+      protocol: TCP

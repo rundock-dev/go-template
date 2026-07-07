@@ -1,0 +1,7 @@
+{
+  "template": "go-engineering-standard",
+  "version": "1.0.0",
+  "description": "Production-grade Go HTTP service template: explicit wiring, layered architecture, PostgreSQL, Redis, Prometheus metrics, background workers, and graceful shutdown.",
+  "module": "github.com/dockrun-dev/go-template",
+  "go": "1.26"
+}

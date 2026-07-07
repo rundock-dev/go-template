@@ -1,0 +1,79 @@
+# golangci-lint configuration (v1 schema). Run with `make lint`.
+# Reference: https://golangci-lint.run/usage/configuration/
+
+run:
+  # Match analysers to the project toolchain.
+  go: '1.26'
+  timeout: 5m
+  tests: true
+
+output:
+  sort-results: true
+
+linters:
+  # Start from an empty set and enable exactly the linters we want, so an
+  # upgrade never silently turns new ones on.
+  disable-all: true
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - unused
+    - gosimple
+    - gofmt
+    - goimports
+    - revive
+    - gocritic
+    - misspell
+    - bodyclose
+    - errorlint
+    - gosec
+
+linters-settings:
+  govet:
+    enable-all: true
+    disable:
+      - fieldalignment   # too noisy for hand-written domain structs
+  goimports:
+    # Group this module's imports into their own block.
+    local-prefixes: github.com/rundock-dev/go-template
+  misspell:
+    # UK spelling aligns with the project's Australian English house style.
+    locale: UK
+  revive:
+    rules:
+      - name: exported
+      - name: unused-parameter
+        disabled: true
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - performance
+      - style
+    disabled-checks:
+      - ifElseChain
+      - commentFormatting
+  gosec:
+    excludes:
+      - G104   # unhandled errors are already covered by errcheck/errorlint
+
+issues:
+  # Report everything; do not cap per linter.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-rules:
+    # Test files are allowed to be looser on security and resource hygiene.
+    - path: _test\.go
+      linters:
+        - gosec
+        - errcheck
+        - bodyclose
+    # Generated code (e.g. sqlc output) should not be linted for style.
+    - path: (^|/)(.*\.gen|.*_gen)\.go
+      linters:
+        - revive
+        - gocritic
+        - gosec
+        - errcheck
+        - staticcheck

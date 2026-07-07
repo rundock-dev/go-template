@@ -1,0 +1,28 @@
+# sqlc configuration — https://docs.sqlc.dev
+#
+# HAND-WRITTEN vs GENERATED
+# -------------------------
+# The shipped repository layer (internal/repository) is HAND-WRITTEN over pgx —
+# that is the template's default and what you extend for normal work. sqlc is
+# documented and wired here as an OPTIONAL path for teams that prefer generated,
+# type-safe query code. The two coexist safely: generated code lands in its own
+# package (internal/repository/gen) and never touches the hand-written files.
+# Delete this file and internal/repository/queries if you do not want sqlc.
+version: "2"
+sql:
+  - engine: "postgresql"
+    # Schema is the migration files themselves — sqlc reads the CREATE statements
+    # to learn the table shapes. Keep this pointed at the same migrations the app
+    # runs so generated types never drift from the real schema.
+    schema: "./migrations"
+    # Hand-authored *.sql query files, each annotated with sqlc's `-- name:` tags.
+    queries: "./internal/repository/queries"
+    gen:
+      go:
+        package: "gen"
+        out: "./internal/repository/gen"
+        # Generate pgx/v5 code to match the driver used everywhere else.
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_pointers_for_null_types: true
+        emit_interface: true

@@ -1,0 +1,43 @@
+{
+  // Go tooling settings — see https://github.com/golang/vscode-go.
+  "go.useLanguageServer": true,
+  "gopls": {
+    "ui.semanticTokens": true,
+    "ui.diagnostic.staticcheck": true
+  },
+
+  // Format on save using goimports so imports are grouped and tidied.
+  "go.formatTool": "goimports",
+  "editor.formatOnSave": true,
+  "[go]": {
+    // Go is tab-indented; let gofmt/goimports own formatting.
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[go.mod]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  // Lint with golangci-lint (configured by .golangci.yml) on each save.
+  "go.lintTool": "golangci-lint",
+  "go.lintFlags": ["--fast"],
+  "go.lintOnSave": "package",
+  "go.vetOnSave": "package",
+
+  // Test flags mirror `make test`: race detector, no result caching.
+  "go.testFlags": ["-race", "-count=1"],
+  "go.coverOnSingleTest": true,
+
+  // Respect .editorconfig where the Go-specific rules do not apply.
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  }
+}

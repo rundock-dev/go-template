@@ -1,0 +1,19 @@
+# CODEOWNERS — automatic review requests.
+#
+# Each line maps a file pattern to one or more owners (GitHub usernames or teams).
+# The LAST matching pattern for a changed file wins, so keep the catch-all first
+# and add more specific rules below it. Owners are requested for review whenever a
+# pull request touches files they own. See:
+# https://docs.github.com/articles/about-code-owners
+#
+# Replace the placeholders below with your own users/teams before relying on this.
+
+# Default owner for everything in the repository.
+# * @your-org/backend
+
+# --- Example, more specific rules (uncomment and edit) -------------------------
+# /cmd/                 @your-org/backend
+# /internal/database/   @your-org/data
+# /internal/http/       @your-org/api
+# /.github/             @your-org/platform
+# *.md                  @your-org/docs

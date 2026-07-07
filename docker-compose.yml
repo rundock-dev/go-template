@@ -1,0 +1,69 @@
+# docker-compose.yml — local development stack: the service plus its Postgres
+# and Redis dependencies. Bring it up with `make docker-up` (or
+# `docker compose up -d`) and tear it down with `make docker-down`.
+
+services:
+  app:
+    build:
+      context: .
+    image: dockrun-dev/go-template:latest
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: development
+      HTTP_PORT: "8080"
+      LOG_FORMAT: json
+      # Point the service at the compose-managed dependencies by service name.
+      DB_DSN: postgres://postgres:postgres@postgres:5432/app?sslmode=disable
+      REDIS_ADDR: redis:6379
+    depends_on:
+      # Wait until the dependencies report healthy before starting the app, so
+      # the /readyz probe (Postgres + Redis) can pass on first boot.
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    # Disable persistence for a fast, disposable dev cache.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Optional: scrape the service's /metrics endpoint. Uncomment and provide a
+  # deploy/prometheus.yml (scrape target app:8080) to enable local metrics.
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #   depends_on:
+  #     - app
+
+volumes:
+  pgdata:

@@ -1,0 +1,26 @@
+{
+  // Debug configurations — see https://github.com/golang/vscode-go/wiki/debugging.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Run the service from ./cmd/api, loading configuration from the local
+      // .env file (copy it from .env.example first, e.g. via `make setup`).
+      "name": "Launch api (cmd/api)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/api",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      // Debug the test(s) in the currently open package.
+      "name": "Debug current package tests",
+      "type": "go",
+      "request": "launch",
+      "mode": "test",
+      "program": "${fileDirname}",
+      "args": ["-test.v"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+# GoReleaser configuration — https://goreleaser.com
+# Builds the ./cmd/api binary for linux and darwin (amd64 + arm64) and publishes
+# a GitHub Release on tag push. Run locally with: goreleaser release --snapshot --clean
+version: 2
+
+project_name: go-template
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: api
+    main: ./cmd/api
+    binary: api
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    # Inject version metadata. Non-existent symbols are ignored by the linker,
+    # so this stays safe until the corresponding vars are declared in main.
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .Commit }}
+      - -X main.date={{ .Date }}
+
+archives:
+  - id: api
+    ids:
+      - api
+    formats:
+      - tar.gz
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+
+checksum:
+  name_template: 'checksums.txt'
+  algorithm: sha256
+
+changelog:
+  use: git
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - 'merge conflict'
+      - Merge pull request
+      - Merge branch
+
+release:
+  draft: false
+  prerelease: auto

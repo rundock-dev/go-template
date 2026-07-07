@@ -1,0 +1,10 @@
+{
+  // Extensions recommended for working in this repository. VS Code prompts to
+  // install these when the folder is first opened.
+  "recommendations": [
+    "golang.go",
+    "editorconfig.editorconfig",
+    "redhat.vscode-yaml",
+    "ms-azuretools.vscode-docker"
+  ]
+}
